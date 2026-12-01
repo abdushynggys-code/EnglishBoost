@@ -1,0 +1,27 @@
+.tutor-course-overview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-bottom:32px; }
+.tutor-course-tile { display:flex; flex-direction:column; min-height:360px; padding:26px; background:var(--surface); border:1px solid var(--border); border-radius:26px; box-shadow:0 10px 32px color-mix(in srgb,var(--ink) 6%,transparent); }
+.tutor-course-icon { display:grid; place-items:center; width:56px; height:56px; margin-bottom:25px; color:var(--theme-on-accent,#fff); background:var(--blue); border-radius:17px; }
+.tutor-course-tile h2 { margin:7px 0 11px; font-size:clamp(23px,3vw,31px); letter-spacing:-.8px; }
+.tutor-course-tile > p:not(.eyebrow) { line-height:1.75; }
+.tutor-course-tile > .button { width:100%; min-height:47px; margin-top:auto; border-radius:12px; }
+.tutor-course-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:22px 0; }
+.tutor-course-stats span { display:flex; flex-direction:column; gap:5px; padding:12px; color:var(--soft); background:var(--canvas); border-radius:11px; font-size:10px; }
+.tutor-course-stats strong { color:var(--ink); font-size:19px; }
+.tutor-course-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.tutor-training-card { background:color-mix(in srgb,var(--surface) 90%,var(--canvas)); }
+.tutor-training-card ul { display:grid; gap:11px; margin:auto 0 0; padding:22px 0 0; border-top:1px solid var(--border); list-style:none; }
+.tutor-training-card li { display:flex; align-items:center; gap:9px; color:var(--soft); font-size:12px; }
+.tutor-training-card li svg { color:var(--blue); }
+.tutor-assignment-library { scroll-margin-top:22px; }
+.tutor-assignment-heading { display:flex; align-items:end; justify-content:space-between; gap:18px; margin-bottom:15px; }
+.tutor-assignment-heading h2 { margin-top:5px; font-size:24px; }
+.tutor-assignment-library > .card { margin-bottom:16px; }
+.tutor-course-loading { display:flex; align-items:center; justify-content:center; gap:10px; min-height:150px; color:var(--soft); }
+.class-work-title { display:flex!important; flex-direction:row!important; align-items:center; flex-wrap:wrap; gap:8px!important; }
+.class-work-details { margin-top:2px; }
+.class-work-details summary { width:fit-content; color:var(--blue); font-size:11px; cursor:pointer; }
+.class-work-details p { max-width:720px; margin-top:9px; padding:12px; color:var(--soft); background:var(--canvas); border-radius:10px; font-size:12px; line-height:1.65; white-space:pre-wrap; }
+.tutor-assignment-library .class-work-actions { flex-wrap:wrap; justify-content:flex-end; }
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) { .tutor-course-tile { transition:transform 180ms ease,box-shadow 180ms ease; } .tutor-course-tile:hover { transform:translateY(-2px); box-shadow:0 17px 42px color-mix(in srgb,var(--ink) 9%,transparent); } }
+@media(max-width:850px) { .tutor-course-overview { grid-template-columns:1fr; } .tutor-course-tile { min-height:330px; } }
+@media(max-width:600px) { .tutor-course-tile { min-height:0; padding:21px 18px; border-radius:21px; } .tutor-course-stats span { padding:10px 8px; } .tutor-assignment-heading { align-items:flex-start; flex-direction:column; } }

@@ -8,11 +8,13 @@ import { useLearning } from '../lib/learningContext';
 import { contentTables } from '../lib/contentForms';
 import type { ContentKind } from '../lib/contentForms';
 import { removeContent } from '../lib/tutorApi';
+import { useSearch } from 'wouter';
 
 export function TutorContent({ kind }: { kind: ContentKind }) {
   const { t } = useI18n();
   const { data, refresh, setNotice } = useLearning();
-  const [editing, setEditing] = useState<string | null>(null);
+  const requested = new URLSearchParams(useSearch()).get('edit');
+  const [editing, setEditing] = useState<string | null>(kind === 'lessons' ? requested : null);
   const [reading, setReading] = useState('');
   const records = data[kind];
   const initial = records.find((record) => record.id === editing);
@@ -27,6 +29,13 @@ export function TutorContent({ kind }: { kind: ContentKind }) {
     }
   }
   if (reading) return <TutorReadingQuestions passageId={reading} onClose={() => setReading('')} />;
+  if (editing && editing !== 'new' && !initial)
+    return (
+      <Card title={t('Lesson not found')}>
+        <p>{t('This generated lesson is no longer available. Return to your lesson library and choose another item.')}</p>
+        <button className="secondary spaced" onClick={() => setEditing(null)}>{t('Back to lessons')}</button>
+      </Card>
+    );
   if (editing)
     return (
       <TutorContentEditor key={`${kind}-${editing}`} kind={kind} initial={initial} onClose={() => setEditing(null)} />

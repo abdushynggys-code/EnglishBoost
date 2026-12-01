@@ -5,7 +5,13 @@ import type { ClassWork } from "../lib/classes";
 import { useI18n } from "../lib/i18n";
 import { Icon } from "./Icon";
 
-export function ClassHomework({ work, tutor, onChanged }: { work: ClassWork[]; tutor: boolean; onChanged?: () => void }) {
+export function ClassHomework({ work, tutor, onChanged, title: headingTitle, description }: {
+  work: ClassWork[];
+  tutor: boolean;
+  onChanged?: () => void;
+  title?: string;
+  description?: string;
+}) {
   const { t } = useI18n();
   const [editing, setEditing] = useState<string | null>(null);
   const [title, setTitle] = useState("");
@@ -40,8 +46,8 @@ export function ClassHomework({ work, tutor, onChanged }: { work: ClassWork[]; t
 
   return (
     <section className="card">
-      <h2>{t("Homework status")}</h2>
-      <p>{t(tutor ? "See who has submitted and who still needs to finish." : "Your class assignments and submission status.")}</p>
+      <h2>{t(headingTitle ?? "Homework status")}</h2>
+      <p>{t(description ?? (tutor ? "See who has submitted and who still needs to finish." : "Your class assignments and submission status."))}</p>
       {!work.length ? (
         <p className="spaced">{t("No homework assigned to this class yet.")}</p>
       ) : (
@@ -58,14 +64,16 @@ export function ClassHomework({ work, tutor, onChanged }: { work: ClassWork[]; t
           ) : (
             <article key={task.id}>
               <div>
-                <strong>{task.title}</strong>
+                <div className="class-work-title"><strong>{task.title}</strong>{task.practice_path.startsWith("/lessons/personal-") && <span className="status-badge blue"><Icon name="sparkles" size={12} />{t("AI-created")}</span>}</div>
                 {tutor && <span>{task.name}</span>}
+                {tutor && task.instructions && <details className="class-work-details"><summary>{t("View assignment instructions")}</summary><p>{task.instructions}</p></details>}
                 <small>{t("Due")} · {new Date(task.due_at + "T12:00:00").toLocaleDateString()}</small>
               </div>
               <div className="class-work-actions">
                 <span className={`status-badge ${task.status === "submitted" ? "green" : task.status === "overdue" ? "red" : "gray"}`}>
                   {t(task.status === "submitted" ? "Submitted" : task.status === "overdue" ? "Overdue" : "Not submitted")}
                 </span>
+                {tutor && task.practice_path.startsWith("/lessons/personal-") && <Link className="text-link" href={`/tutor?view=lessons&edit=${encodeURIComponent(task.practice_path.slice("/lessons/".length))}`}>{t("Edit AI lesson")}</Link>}
                 {tutor && <button className="secondary compact-button" onClick={() => startEdit(task)}><Icon name="edit" size={15} />{t("Edit")}</button>}
               </div>
             </article>

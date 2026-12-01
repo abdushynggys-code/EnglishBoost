@@ -1,11 +1,31 @@
 :root {
-  --theme-canvas: #f7f8fa;
+  --theme-canvas: #f6f6f6;
   --theme-surface: #fff;
-  --theme-surface-soft: #f1f4f8;
-  --theme-ink: #202c43;
-  --theme-soft: #657187;
-  --theme-border: #e4e8ef;
-  --theme-accent: #315bd6;
+  --theme-surface-soft: #eeeeee;
+  --theme-ink: #111111;
+  --theme-soft: #5e5e5e;
+  --theme-border: #dedede;
+  --theme-accent: #111111;
+  --theme-on-accent: #ffffff;
+}
+
+/* Public pages always use one predictable light palette. Saved themes begin after sign-in. */
+.welcome-page,
+.entry-sign-in {
+  --theme-canvas: #ffffff;
+  --theme-surface: #ffffff;
+  --theme-surface-soft: #f3f3f3;
+  --theme-ink: #111111;
+  --theme-soft: #545454;
+  --theme-border: #dedede;
+  --theme-accent: #111111;
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --ink: #111111;
+  --soft: #545454;
+  --border: #dedede;
+  --blue: #111111;
+  color-scheme: light;
 }
 
 :root[data-color-theme="dark"] {
@@ -16,6 +36,7 @@
   --theme-soft: #a7b0bd;
   --theme-border: #343c47;
   --theme-accent: #769cff;
+  --theme-on-accent: #10141b;
 }
 :root[data-color-theme="darker"] {
   --theme-canvas: #080a0d;
@@ -25,6 +46,7 @@
   --theme-soft: #a2abb7;
   --theme-border: #272c34;
   --theme-accent: #8aa8ff;
+  --theme-on-accent: #080a0d;
 }
 :root[data-color-theme="beige"] {
   --theme-canvas: #f4efe5;
@@ -100,7 +122,6 @@
 :root[data-color-theme] textarea,
 :root[data-color-theme] select,
 :root[data-color-theme] .notification-panel,
-:root[data-color-theme] .profile-menu,
 :root[data-color-theme] .dropdown,
 :root[data-color-theme] .language-popover-options {
   color: var(--theme-ink);
@@ -131,6 +152,20 @@
   border-color: var(--theme-border);
   color: var(--theme-accent);
 }
+:root[data-color-theme] button:not([class]):hover,
+:root[data-color-theme] button[class=""]:hover,
+:root[data-color-theme] .button:not(.secondary):not(.ghost):not(.danger):hover {
+  background: color-mix(in srgb, var(--theme-accent) 84%, #000);
+  box-shadow: none;
+}
+:root[data-color-theme] input:focus,
+:root[data-color-theme] textarea:focus,
+:root[data-color-theme] select:focus {
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-accent) 14%, transparent);
+}
+:root[data-color-theme] input[type="checkbox"],
+:root[data-color-theme] input[type="radio"] { accent-color: var(--theme-accent); }
 :root[data-color-theme] .sidebar { background: var(--theme-surface); border-color: var(--theme-border); }
 :root[data-color-theme] .sidebar .brand,
 :root[data-color-theme] .sidebar .brand:hover,
@@ -206,8 +241,52 @@
 .custom-select-trigger:hover,.custom-select-trigger[aria-expanded="true"] { color:var(--theme-ink); background:var(--theme-surface-soft); border-color:var(--theme-accent); box-shadow:none; }
 .custom-select-trigger > span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .custom-select-menu { position:absolute; z-index:120; top:calc(100% + 6px); left:0; width:max(100%,280px); max-width:min(480px,calc(100vw - 48px)); max-height:290px; overflow:auto; padding:6px; border:1px solid var(--theme-border); border-radius:11px; background:var(--theme-surface); box-shadow:0 16px 42px #0003; }
+.custom-select-menu[data-open="false"] { opacity:0; visibility:hidden; pointer-events:none; transform:translateY(-7px) scale(.975); }
+.custom-select-menu[data-open="true"] { opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0) scale(1); }
+.custom-select-trigger > svg { transition:transform 180ms cubic-bezier(.2,.8,.2,1); }
+.custom-select-trigger[aria-expanded="true"] > svg { transform:rotate(180deg); }
+@media(prefers-reduced-motion:no-preference) { .custom-select-menu[data-open] { transform-origin:top left; transition:opacity 170ms ease,transform 190ms cubic-bezier(.2,.8,.2,1),visibility 0s linear 190ms; } .custom-select-menu[data-open="true"] { transition-delay:0s; } }
 .custom-select-menu button { width:100%; min-height:39px; justify-content:space-between; padding:9px 10px; color:var(--theme-soft); background:transparent; border:0; border-radius:7px; box-shadow:none; text-align:left; font-weight:500; }
 .custom-select-menu button:hover,.custom-select-menu button[aria-selected="true"] { color:var(--theme-ink); background:color-mix(in srgb,var(--theme-accent) 14%,var(--theme-surface)); box-shadow:none; }
 .custom-select-menu button > span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .custom-select-menu p { padding:10px; margin:0; }
-@media(max-width:600px) { .custom-select-menu { position:fixed; left:16px; right:16px; top:auto; bottom:16px; width:auto; max-width:none; max-height:55dvh; } }
+@media(max-width:600px) { .custom-select-menu { position:fixed; left:16px; right:16px; top:auto; bottom:16px; width:auto; max-width:none; max-height:55dvh; transform-origin:bottom center; } .custom-select-menu[data-open="false"] { transform:translateY(14px) scale(.985); } .custom-select-menu[data-open="true"] { transform:translateY(0) scale(1); } }
+
+/* Components that previously kept light-only greens and blues in dark themes. */
+:root[data-color-theme] .wallet-strip,
+:root[data-color-theme] .next-lesson-card { color:var(--theme-ink); background:var(--theme-surface); border-color:var(--theme-border); }
+:root[data-color-theme] .spark-tier-tabs { color:var(--theme-ink); background:var(--theme-surface-soft); border-color:var(--theme-border); }
+:root[data-color-theme] .wallet-strip strong,
+:root[data-color-theme] .game-progress strong,
+:root[data-color-theme] .next-lesson-card h2,
+:root[data-color-theme] .next-daily-goal strong { color:var(--theme-ink); }
+:root[data-color-theme] .wallet-strip span,
+:root[data-color-theme] .game-progress span,
+:root[data-color-theme] .next-lesson-copy > p:not(.next-lesson-label),
+:root[data-color-theme] .next-lesson-actions > span,
+:root[data-color-theme] .next-daily-goal > span:not(.next-goal-icon),
+:root[data-color-theme] .next-daily-goal strong > span { color:var(--theme-soft); }
+:root[data-color-theme] .next-lesson-label,
+:root[data-color-theme] .next-goal-icon { color:var(--theme-accent); }
+:root[data-color-theme] .next-status-dot,
+:root[data-color-theme] .next-goal-pips .filled { background:var(--theme-accent); }
+:root[data-color-theme] .next-goal-icon,
+:root[data-color-theme] .next-goal-pips > span { background:color-mix(in srgb,var(--theme-accent) 14%,var(--theme-surface)); }
+:root[data-color-theme] .next-daily-goal { border-color:var(--theme-border); }
+:root[data-color-theme] .next-lesson-button { border-bottom-color:color-mix(in srgb,var(--theme-accent) 72%,#000); box-shadow:none; }
+:root[data-color-theme] .spark-tier-tabs button:disabled { color:var(--theme-soft); background:var(--theme-surface); border-color:var(--theme-border); }
+:root[data-color-theme] .tutor-tabs a { color:var(--theme-soft); background:transparent; border-color:var(--theme-border); }
+:root[data-color-theme] .tutor-tabs a:hover { color:var(--theme-ink); background:var(--theme-surface-soft); }
+:root[data-color-theme] .tutor-tabs a.active { color:var(--theme-accent); background:color-mix(in srgb,var(--theme-accent) 14%,var(--theme-surface)); border-color:color-mix(in srgb,var(--theme-accent) 45%,var(--theme-border)); }
+:root[data-color-theme] .profile-trigger:hover { color:var(--theme-ink); background:var(--theme-surface-soft); box-shadow:none; }
+:root[data-color-theme] .class-code-list article,
+:root[data-color-theme] .quiet-create-class,
+:root[data-color-theme] .tutor-content-tabs { border-color:var(--theme-border); }
+:root[data-color-theme] .class-code-list code,
+:root[data-color-theme] .class-title-link:hover strong { color:var(--theme-accent); }
+:root[data-color-theme] .cefr-caption,
+:root[data-color-theme] .quiet-create-class { color:var(--theme-soft); }
+:root:is([data-color-theme="dark"],[data-color-theme="darker"]) .status-badge.green { color:#82e6ad; background:color-mix(in srgb,#2da66c 20%,var(--theme-surface)); }
+:root:is([data-color-theme="dark"],[data-color-theme="darker"]) .status-badge.blue { color:#9fbcff; background:color-mix(in srgb,#769cff 20%,var(--theme-surface)); }
+:root:is([data-color-theme="dark"],[data-color-theme="darker"]) .status-badge.gray { color:var(--theme-soft); background:var(--theme-surface-soft); }
+:root:is([data-color-theme="dark"],[data-color-theme="darker"]) .status-badge.purple { color:#c3b0ff; background:color-mix(in srgb,#8c65e8 20%,var(--theme-surface)); }

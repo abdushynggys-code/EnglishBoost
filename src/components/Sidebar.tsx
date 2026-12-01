@@ -17,14 +17,16 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
     profile?.role === "tutor"
       ? [
           { href: "/tutor", label: "Teaching desk", icon: "tutor" as const },
-          ...navigation.filter((item) => ["/classroom", "/course", "/shop"].includes(item.href)),
+          ...navigation.filter((item) => item.href === "/classroom"),
         ]
       : navigation;
   const drawer = useNavigationDrawer(open, onClose);
   return (
     <>
-      {open && <button className="sidebar-backdrop" tabIndex={-1} onClick={onClose} aria-label={t("Close navigation")} />}
-      <aside ref={drawer} className={`sidebar ${open ? "is-open" : ""}`} aria-label={t("Main navigation")}>
+      <button className="sidebar-backdrop" data-open={open} tabIndex={open ? 0 : -1} aria-hidden={!open}
+        onClick={onClose} aria-label={t("Close navigation")} />
+      <aside id="primary-navigation-drawer" ref={drawer} data-open={open}
+        className={`sidebar ${open ? "is-open" : ""}`} aria-label={t("Main navigation")}>
         <Link href="/" className="brand" onClick={onClose}>
           <span className="brand-icon">
             <BrandMark size={40} />

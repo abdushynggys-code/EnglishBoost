@@ -17,5 +17,9 @@ export type ClassroomResponse = {
   user_id: string;
   activity_version: number;
   response: string;
+  question_id: string | null;
+  is_correct: boolean | null;
   submitted_at: string;
 };
+
+export type ClassroomJoinCode = { code: string; expires_at: string };

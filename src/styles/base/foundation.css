@@ -45,7 +45,7 @@ button,
   border: 1px solid transparent;
   border-radius: 7px;
   background: var(--blue);
-  color: #fff;
+  color: var(--theme-on-accent, #fff);
   padding: 11px 17px;
   font-weight: 600;
   font-size: 12px;

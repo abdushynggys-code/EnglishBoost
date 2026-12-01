@@ -59,6 +59,14 @@ export function ClassPage({ params }: { params: { id: string } }) {
       request.current++;
     };
   }, [room?.id]);
+  useEffect(() => {
+    if (!owner || !overview || window.location.hash !== "#ai-scan") return;
+    const frame = window.requestAnimationFrame(() => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("ai-scan")?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [overview, owner]);
   useLiveSync(
     session?.user.id,
     preview,
@@ -139,11 +147,13 @@ export function ClassPage({ params }: { params: { id: string } }) {
               <div className="stack">
                 <ClassStudentRoster members={overview.members} selectedIds={selectedIds} onChange={setSelectedIds} />
                 <ClassBadges classId={room.id} />
+                <TutorClassAssignment classId={room.id} studentIds={selectedIds} />
               </div>
               <div className="stack">
-                <PhotoCourseAssignment classId={room.id} students={overview.members} selectedIds={selectedIds}
-                  onComplete={() => { void reload(); setVocabularyVersion((value) => value + 1); }} />
-                <TutorClassAssignment classId={room.id} studentIds={selectedIds} />
+                <div id="ai-scan" className="ai-scan-anchor">
+                  <PhotoCourseAssignment classId={room.id} students={overview.members} selectedIds={selectedIds}
+                    onComplete={() => { void reload(); setVocabularyVersion((value) => value + 1); }} />
+                </div>
                 <ClassVocabularyManager key={vocabularyVersion} classId={room.id} members={overview.members} selectedIds={selectedIds} />
               </div>
             </div>

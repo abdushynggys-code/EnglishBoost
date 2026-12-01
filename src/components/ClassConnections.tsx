@@ -79,7 +79,7 @@ export function ClassConnections() {
             <Link className="class-title-link" href={`/classes/${room.id}`}>
               <strong>{room.title}</strong>
               {tutor && <code>{room.code}</code>}
-              <span className="cefr-caption">{t("Leaderboard & homework")} →</span>
+              <span className="cefr-caption">{t(tutor ? "Open class workspace" : "Leaderboard & homework")} →</span>
             </Link>
             {tutor ? (
               <button

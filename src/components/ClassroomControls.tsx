@@ -18,7 +18,9 @@ export function ClassroomControls({
 }) {
   const { t } = useI18n();
   const { data, setNotice } = useLearning();
-  const [question, setQuestion] = useState(data.questions[0]?.id ?? '');
+  const matchingQuestions = data.questions.filter((item) => item.lesson_id === room.lesson_id);
+  const availableQuestions = matchingQuestions.length ? matchingQuestions : data.questions;
+  const [question, setQuestion] = useState(availableQuestions[0]?.id ?? '');
   const [scenario, setScenario] = useState('morning');
   const [busy, setBusy] = useState(false);
   async function change(changes: Parameters<typeof controlClassroom>[1]) {
@@ -54,7 +56,7 @@ export function ClassroomControls({
         <label className="field">
           {t('Grammar Lab')}
           <select value={question} onChange={(event) => setQuestion(event.target.value)}>
-            {data.questions.map((q) => (
+            {availableQuestions.map((q) => (
               <option key={q.id} value={q.id}>
                 {q.prompt}
               </option>

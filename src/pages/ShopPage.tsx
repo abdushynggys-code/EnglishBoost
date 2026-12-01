@@ -7,9 +7,10 @@ import { sparkTiers, sandboxSparkCatalog } from "../data/streakSparks";
 import { sparkCollections } from "../data/sparkCollections";
 import { ShopSparkCard } from "../components/ShopSparkCard";
 import { ShopWallet } from "../components/ShopWallet";
+import { Redirect } from "wouter";
 export function ShopPage() {
   const { state, refresh, error: walletError } = usePlatform();
-  const { preview } = useLearning();
+  const { preview, profile } = useLearning();
   const { t } = useI18n();
   const [items, setItems] = useState<ShopItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -42,6 +43,7 @@ export function ShopPage() {
   useEffect(() => {
     if (tier > unlocked) setTier(Math.max(1, unlocked));
   }, [unlocked, tier]);
+  if (profile?.role === "tutor" && !preview) return <Redirect to="/tutor" replace />;
   async function buy(item: string) {
     setBusy(item);
     setError("");

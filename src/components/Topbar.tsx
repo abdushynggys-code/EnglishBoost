@@ -7,9 +7,11 @@ import { NotificationMenu } from "./NotificationMenu";
 import { Streaker } from "./Streaker";
 import { pageLabel } from "../lib/navigation";
 import { BrandMark } from "./BrandMark";
+import { useLearning } from "../lib/learningContext";
 
 export function Topbar({ onMenu }: { onMenu: () => void }) {
   const { t, preferences } = useI18n();
+  const { profile } = useLearning();
   const [location] = useLocation();
   const label = t(location === "/book" && preferences.learning_track === "language_arts" ? "My learning" : pageLabel(location));
   useEffect(() => {
@@ -24,11 +26,11 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
         <span className="desktop-topbar-label">{label}</span>
         <span className="mobile-topbar-brand">
           <BrandMark size={26} />
-          <span>EnglishBoost.</span>
+          <span>{label}</span>
         </span>
       </div>
       <div className="topbar-right">
-        <Streaker />
+        {profile?.role !== "tutor" && <Streaker />}
         <NotificationMenu />
         <ProfileMenu />
       </div>

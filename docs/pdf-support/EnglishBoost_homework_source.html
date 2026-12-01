@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EnglishBoost — Vocabulary Rescue Project Specification</title>
+  <style>
+    :root {
+      --navy: #183153;
+      --blue: #2563eb;
+      --sky: #eaf2ff;
+      --mint: #dff7ef;
+      --ink: #172033;
+      --muted: #5b667a;
+      --line: #d9e1ec;
+      --paper: #ffffff;
+      --soft: #f6f8fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    @page {
+      size: A4;
+      margin: 18mm 17mm 18mm;
+      @bottom-left {
+        content: "ENGLISHBOOST  •  PROJECT SPECIFICATION";
+        color: #718096;
+        font: 700 8pt Arial, sans-serif;
+        letter-spacing: .08em;
+      }
+      @bottom-right {
+        content: "PAGE " counter(page) " OF " counter(pages);
+        color: #718096;
+        font: 700 8pt Arial, sans-serif;
+        letter-spacing: .08em;
+      }
+    }
+
+    @page cover {
+      margin: 0;
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10pt;
+      line-height: 1.48;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .cover {
+      page: cover;
+      height: 297mm;
+      padding: 28mm 25mm 24mm;
+      position: relative;
+      overflow: hidden;
+      color: white;
+      background:
+        radial-gradient(circle at 82% 16%, rgba(96,165,250,.35) 0 21mm, transparent 21.5mm),
+        radial-gradient(circle at 92% 25%, rgba(52,211,153,.20) 0 12mm, transparent 12.5mm),
+        linear-gradient(145deg, #10223e 0%, #183153 56%, #1f4f78 100%);
+      break-after: page;
+    }
+
+    .cover::after {
+      content: "";
+      position: absolute;
+      left: 25mm;
+      right: 25mm;
+      bottom: 24mm;
+      height: 1px;
+      background: rgba(255,255,255,.28);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: #5eead4;
+      color: #10223e;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .cover-main { margin-top: 58mm; max-width: 145mm; }
+
+    .cover-kicker {
+      color: #93c5fd;
+      font-size: 10pt;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: 8mm;
+    }
+
+    .cover h1 {
+      margin: 0;
+      font-size: 33pt;
+      line-height: 1.03;
+      letter-spacing: -.035em;
+    }
+
+    .cover-subtitle {
+      margin: 9mm 0 0;
+      max-width: 130mm;
+      color: #dbeafe;
+      font-size: 15pt;
+      line-height: 1.35;
+    }
+
+    .cover-tag {
+      display: inline-block;
+      margin-top: 11mm;
+      padding: 3mm 5mm;
+      border: 1px solid rgba(255,255,255,.26);
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      color: #ecfeff;
+      font-size: 9.5pt;
+      font-weight: 700;
+    }
+
+    .cover-meta {
+      position: absolute;
+      left: 25mm;
+      bottom: 30mm;
+      color: #bfdbfe;
+      font-size: 9.5pt;
+    }
+
+    main { width: 100%; }
+    .page { break-before: page; }
+
+    .section-label {
+      color: var(--blue);
+      font-size: 8.5pt;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      margin-bottom: 2mm;
+    }
+
+    h2 {
+      margin: 0 0 6mm;
+      color: var(--navy);
+      font-size: 22pt;
+      line-height: 1.12;
+      letter-spacing: -.025em;
+    }
+
+    h3 {
+      margin: 6mm 0 2.5mm;
+      color: var(--navy);
+      font-size: 13.5pt;
+      line-height: 1.2;
+    }
+
+    h4 {
+      margin: 4mm 0 1.5mm;
+      color: var(--navy);
+      font-size: 10.5pt;
+    }
+
+    p { margin: 0 0 3.5mm; }
+    ul, ol { margin: 2mm 0 4mm 5mm; padding-left: 5mm; }
+    li { margin: 1.2mm 0; }
+    strong { color: #102a4c; }
+
+    .lead {
+      color: #334155;
+      font-size: 12pt;
+      line-height: 1.55;
+      margin-bottom: 6mm;
+    }
+
+    .callout {
+      padding: 4.5mm 5mm;
+      border-left: 4px solid var(--blue);
+      border-radius: 0 8px 8px 0;
+      background: var(--sky);
+      margin: 4mm 0 6mm;
+    }
+
+    .callout p:last-child { margin-bottom: 0; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 4mm;
+      background: white;
+      break-inside: avoid;
+    }
+
+    .card h3, .card h4 { margin-top: 0; }
+    .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+    .mini-label {
+      display: inline-block;
+      margin-bottom: 2mm;
+      padding: 1mm 2.2mm;
+      border-radius: 999px;
+      color: #115e59;
+      background: var(--mint);
+      font-size: 8pt;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .prompt {
+      border: 1px solid #b9c8dd;
+      border-radius: 9px;
+      background: #f8fafc;
+      padding: 5mm 5.5mm;
+      color: #1f2937;
+      font-size: 9.4pt;
+      line-height: 1.43;
+    }
+
+    .prompt p { margin-bottom: 3mm; }
+    .prompt h3 { margin-top: 1mm; font-size: 12.5pt; }
+    .prompt h4 { margin-top: 4mm; }
+    .prompt ul, .prompt ol { margin-bottom: 3mm; }
+
+    .continue-note {
+      margin: -2mm 0 4mm;
+      color: var(--muted);
+      font-size: 8.5pt;
+      font-style: italic;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 3mm 0 6mm;
+      font-size: 9.2pt;
+    }
+
+    th {
+      padding: 2.8mm 3mm;
+      background: var(--navy);
+      color: white;
+      text-align: left;
+      font-size: 8.5pt;
+      letter-spacing: .035em;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 2.6mm 3mm;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) { background: var(--soft); }
+    tr { break-inside: avoid; }
+
+    code { font-family: Consolas, "Courier New", monospace; }
+
+    pre {
+      margin: 3mm 0 6mm;
+      padding: 5mm;
+      overflow: hidden;
+      border: 1px solid #263850;
+      border-radius: 8px;
+      background: #111c2e;
+      color: #e6f0ff;
+      font: 9.5pt/1.55 Consolas, "Courier New", monospace;
+      white-space: pre-wrap;
+      break-inside: avoid;
+    }
+
+    .timeline { margin: 3mm 0 6mm; }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 22mm 1fr;
+      min-height: 14mm;
+      break-inside: avoid;
+    }
+
+    .time {
+      padding: 3mm 3mm 2.5mm 0;
+      color: var(--blue);
+      font-size: 10.5pt;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .activity {
+      position: relative;
+      margin-left: 5mm;
+      padding: 2.7mm 0 2.7mm 7mm;
+      border-left: 2px solid #bfd2f4;
+    }
+
+    .activity::before {
+      content: "";
+      position: absolute;
+      left: -3.2mm;
+      top: 4.2mm;
+      width: 4.8mm;
+      height: 4.8mm;
+      border: 2px solid white;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 0 1px var(--blue);
+    }
+
+    .activity.break { color: #115e59; }
+    .activity.break::before { background: #10b981; box-shadow: 0 0 0 1px #10b981; }
+    .activity b { display: block; color: var(--navy); font-size: 10.5pt; }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm 6mm;
+      margin-top: 3mm;
+    }
+
+    .check {
+      position: relative;
+      padding-left: 8mm;
+      break-inside: avoid;
+    }
+
+    .check::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .5mm;
+      width: 4.5mm;
+      height: 4.5mm;
+      border: 1.5px solid #8392a8;
+      border-radius: 3px;
+      background: white;
+    }
+
+    .small { color: var(--muted); font-size: 8.7pt; }
+    .no-break { break-inside: avoid; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="brand"><span class="brand-mark">E+</span> EnglishBoost</div>
+    <div class="cover-main">
+      <div class="cover-kicker">Build specification</div>
+      <h1>Vocabulary Rescue</h1>
+      <p class="cover-subtitle">A focused, ADHD-friendly English–German vocabulary learning mode for tutor-led test preparation.</p>
+      <div class="cover-tag">Codex-ready • Self-contained • Implementation &amp; testing guide</div>
+    </div>
+    <div class="cover-meta">Prepared for the EnglishBoost project<br>28 October 2026</div>
+  </section>
+
+  <main>
+    <section class="page">
+      <div class="section-label">01 / Project overview</div>
+      <h2>A calm path from word list to test readiness</h2>
+      <p class="lead">EnglishBoost is an interactive English tutoring website for a German-speaking early-middle-school student. Its immediate goal is practical: help him learn the <strong>exact English–German vocabulary</strong> required for an upcoming test.</p>
+
+      <div class="callout">
+        <p><strong>Product principle:</strong> The experience should lower cognitive load, make the next action obvious, and keep practice short enough to sustain attention. Correctness matters more than adding a large number of features.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="mini-label">Student side • German UI</span>
+          <h3>Early middle school</h3>
+          <p>A German-speaking student who learns English through German instructions, controls, explanations, and supportive feedback.</p>
+        </div>
+        <div class="card">
+          <span class="mini-label">Tutor / Teacher side • English UI</span>
+          <h3>One facilitator role</h3>
+          <p>The tutor and teacher use the same English-language side to prepare the exact word list, explain activities, control the lesson, and review results.</p>
+        </div>
+      </div>
+
+      <h3>What “ADHD-friendly” means here</h3>
+      <table>
+        <thead><tr><th>Design choice</th><th>Practical requirement</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Short activities</strong></td><td>Use small word groups and one clear task at a time; avoid long, uninterrupted drills.</td></tr>
+          <tr><td><strong>Clear instructions</strong></td><td>State the action in one short sentence and show what will happen next.</td></tr>
+          <tr><td><strong>Large, readable text</strong></td><td>Prioritize the current word, answer area, and primary button; maintain strong contrast.</td></tr>
+          <tr><td><strong>Minimal distractions</strong></td><td>Keep screens calm, remove decorative motion, and show only controls needed for the current activity.</td></tr>
+          <tr><td><strong>Supportive feedback</strong></td><td>Mark errors without shame, show the correct pair clearly, and offer an immediate retry path.</td></tr>
+          <tr><td><strong>Visible progress</strong></td><td>Show a simple “item X of Y” indicator and a compact summary at the end.</td></tr>
+        </tbody>
+      </table>
+
+      <p class="small"><strong>Scope boundary:</strong> This document specifies the feature to build. It does not claim that Vocabulary Rescue is already implemented and intentionally contains no invented textbook vocabulary.</p>
+    </section>
+
+    <section class="page">
+      <div class="section-label">02 / Full Codex development prompt</div>
+      <h2>Copy-ready build instruction</h2>
+      <p class="continue-note">Copy the complete prompt across the following prompt pages into Codex.</p>
+
+      <div class="prompt">
+        <p><strong>Task: Build “Vocabulary Rescue” in the existing EnglishBoost project.</strong></p>
+
+        <p>First inspect the repository before making changes. Read the project instructions, README, package scripts, application routes, relevant components, styling, database client, migrations, and tests. Run safe read-only checks as needed. Summarize what already exists and identify the smallest coherent implementation plan.</p>
+
+        <p><strong>Do not replace or reinitialize the project.</strong> Preserve the existing code, features, visual language, framework, routing approach, TypeScript setup, package manager, and database configuration. Reuse existing components and patterns where sensible. Keep changes focused on this feature, and do not remove or rename unrelated functionality. Never expose, print, or commit secrets.</p>
+
+        <h3>Product objective</h3>
+        <p>Create an ADHD-friendly Vocabulary Rescue mode for a German-speaking early-middle-school student preparing for a vocabulary test. Build two connected interfaces: a combined Tutor/Teacher side in English and a Student side in German. The tutor/teacher must be able to enter the exact assigned English–German word pairs and guide the student through short activities. Do not invent or seed textbook vocabulary. Empty states and demo data must use obvious placeholders only.</p>
+
+        <h3>User experiences</h3>
+        <h4>1. Tutor / Teacher side — English interface</h4>
+        <ul>
+          <li>Tutor and teacher are the same role and use the same screens, permissions, controls, and results.</li>
+          <li>Write all navigation, setup instructions, form labels, activity controls, explanations, validation, and results on this side in clear English.</li>
+          <li>Create a vocabulary set and give it a clear title.</li>
+          <li>Add words manually with English, German, optional example sentence, and optional memory clue.</li>
+          <li>Edit and delete entries before or after practice.</li>
+          <li>Import a CSV with the columns <code>english,german,example,clue</code>. Validate required values, trim whitespace, show a preview, and report row-level errors without silently discarding data.</li>
+          <li>Choose all words or a smaller group, then select an activity and direction.</li>
+          <li>Start, pause, resume, restart, or end a lesson.</li>
+          <li>Reveal an answer when useful and move to the next item.</li>
+          <li>See live progress plus an end-of-session result summary.</li>
+        </ul>
+
+        <h4>2. Student side — German interface</h4>
+        <ul>
+          <li>Write all interface text in natural, age-appropriate German: navigation, instructions, buttons, hints, errors, feedback, progress, pause screens, summaries, and next steps.</li>
+          <li>English appears on this side only as the vocabulary or learning content being taught, or when an activity explicitly asks for an English answer.</li>
+          <li>Show one main task at a time with large text and very little visual noise.</li>
+          <li>Use short, encouraging German instructions and a visible item counter.</li>
+          <li>Provide clear German correct/incorrect feedback, the expected answer, and a retry option. Suitable generic labels include “Weiter”, “Antwort zeigen”, “Noch einmal”, “Richtig”, and “Fast — versuch es noch einmal”.</li>
+          <li>Never shame the student or use distracting animations, countdown pressure, or noisy reward effects.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="section-label">02 / Full Codex development prompt — continued</div>
+      <h2>Activities and lesson control</h2>
+
+      <div class="prompt">
+        <h3>Required activity flow</h3>
+        <ol>
+          <li><strong>Flashcards:</strong> show one side first; let the tutor/teacher or student reveal the other side; support next/previous where appropriate.</li>
+          <li><strong>English → German recall:</strong> show the English prompt and accept or reveal the German answer.</li>
+          <li><strong>German → English recall:</strong> show the German prompt and accept or reveal the English answer.</li>
+          <li><strong>Matching game:</strong> match English and German cards from the selected small group. Keep the board compact and accessible by keyboard as well as pointer.</li>
+          <li><strong>Review missed words:</strong> automatically build a review queue from incorrect answers and tutor-marked misses.</li>
+          <li><strong>Final mini-test:</strong> present a short mixed-direction test using the selected vocabulary, then show the score and missed items.</li>
+        </ol>
+
+        <p>Allow the tutor/teacher to control activity changes, reveal answers, mark a response correct or incorrect when manual judgment is needed, pause/resume the lesson, and end the session from the English interface. Pausing must show the student a calm German pause screen and hide or disable the active task until resumed. Results should distinguish independent correct answers, incorrect answers, and answers revealed by the tutor/teacher.</p>
+
+        <h3>Answer handling and progress</h3>
+        <ul>
+          <li>Track per-word correct and incorrect counts and a simple learning status.</li>
+          <li>Allow incorrect answers to be retried during review without erasing the fact that the first attempt was incorrect.</li>
+          <li>Normalize only harmless differences such as surrounding whitespace and case when appropriate. Do not automatically treat a genuinely different translation as correct.</li>
+          <li>Because exact test vocabulary is the priority, preserve the spelling and wording entered by the tutor. Do not generate alternative translations automatically.</li>
+          <li>Show session progress without creating pressure: current item, total items, completed activities, and a concise result summary.</li>
+          <li>Keep historical counts accurate when a word is retried; define the update rules in code and tests.</li>
+        </ul>
+
+        <h3>Data and persistence</h3>
+        <p>Use Supabase if it is already configured in the repository. Reuse the existing client. Make schema changes only through a new migration and follow the repository’s Row Level Security and ownership rules. Do not add a second backend, ORM, or database.</p>
+
+        <p>If Supabase is not configured or cannot be used locally, provide a functional local demo with a clearly separated storage adapter and safe local persistence so the complete flow can still be tested. Do not pretend remote persistence is active. Document how to switch to Supabase later without rewriting the UI.</p>
+
+        <p>Store at minimum: English word or phrase, German translation, optional example, optional clue, learning status, correct count, and incorrect count. Add identifiers, ownership, timestamps, set/session relationships, and attempt metadata only as needed for reliable behavior.</p>
+
+        <h3>Interaction and accessibility requirements</h3>
+        <ul>
+          <li>Use large readable type, high contrast, generous spacing, obvious primary actions, and calm colors consistent with the existing design.</li>
+          <li>Keep the language boundary consistent: Tutor/Teacher UI in English; Student UI in German. Do not mix interface languages, except for the English vocabulary being taught.</li>
+          <li>Use semantic controls, visible focus states, useful labels, and keyboard operation for forms and matching.</li>
+          <li>Do not rely on color alone for correctness. Pair color with text or an icon and announce feedback accessibly.</li>
+          <li>Prevent accidental data loss: confirm destructive actions and preserve form input when validation fails.</li>
+          <li>Design responsive screens that work on a typical laptop and tablet.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="section-label">02 / Full Codex development prompt — continued</div>
+      <h2>Architecture, quality, and delivery</h2>
+
+      <div class="prompt">
+        <h3>Implementation approach</h3>
+        <ul>
+          <li>Follow the existing project structure. Keep route declarations and shared layout in the routing layer; put full screens in page modules, reusable UI in components, and persistence/domain logic in dedicated library modules.</li>
+          <li>Use TypeScript types for vocabulary items, sets, sessions, attempts, statuses, CSV validation results, and activity state. Avoid <code>any</code>.</li>
+          <li>Keep components small and responsibilities clear. Avoid a single oversized page component.</li>
+          <li>Use the existing router and styling approach. Add dependencies only when necessary and explain why.</li>
+          <li>Handle loading, empty, error, paused, completed, and offline/local-demo states explicitly.</li>
+        </ul>
+
+        <h3>Minimum testing</h3>
+        <p>Add or extend tests using the repository’s existing test approach. If no test runner exists, add only the smallest suitable setup or provide executable validation steps. At minimum verify:</p>
+        <ul>
+          <li>manual word creation and editing, including required-field validation;</li>
+          <li>CSV parsing for a valid file, blank optional fields, missing required values, extra whitespace, and malformed rows;</li>
+          <li>both recall directions and answer normalization rules;</li>
+          <li>matching pairs cannot be completed incorrectly;</li>
+          <li>incorrect answers enter the review queue and can be retried;</li>
+          <li>correct/incorrect/revealed result counts remain accurate;</li>
+          <li>pause and resume behavior;</li>
+          <li>final mini-test scoring;</li>
+          <li>persistence adapter behavior and ownership/RLS expectations when Supabase is used;</li>
+          <li>keyboard access to the core student and tutor/teacher flows;</li>
+          <li>English interface copy on the Tutor/Teacher side and complete German interface copy on the Student side, including feedback and error states.</li>
+        </ul>
+
+        <h3>Setup and handoff</h3>
+        <p>Update the README or add a concise feature guide that explains prerequisites, installation, environment variables by name only, local development, migrations, local-demo behavior, tests, production build, and the routes used by Tutor/Teacher and Student. Document that Tutor/Teacher is one English-language role and Student is a German-language interface. Never include secret values.</p>
+
+        <p>Before finishing, run the available type check, tests, and production build. Fix failures caused by this work. Then provide:</p>
+        <ol>
+          <li>a short summary of what was built;</li>
+          <li>the important files added or changed;</li>
+          <li>any database migration and the exact safe command the user should run if interactive access is required;</li>
+          <li>the commands used for verification and their results;</li>
+          <li>clear manual test steps for the Tutor/Teacher-to-Student flow, including language checks;</li>
+          <li>any remaining limitations or follow-up work, stated honestly.</li>
+        </ol>
+
+        <h3>Definition of done</h3>
+        <p>A tutor or teacher can use the same English-language side to enter or import the exact assigned vocabulary, start a controlled lesson, guide the student through every required activity, pause and reveal answers, review misses, run a final mini-test, and inspect accurate results. The student completes the experience through a natural German-language interface while learning and answering with the required English–German content. Both sides are readable, calm, keyboard-usable, and work with configured Supabase or an explicitly labeled functional local demo. Existing features still work, documentation is sufficient for setup, and the project passes its relevant checks.</p>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="section-label">03 / Vocabulary data structure</div>
+      <h2>Store the exact pair—and its learning history</h2>
+      <p class="lead">Each vocabulary item should keep the tutor’s wording intact. Optional learning aids belong beside the pair; progress fields should update through practice rather than replacing the source vocabulary.</p>
+
+      <table>
+        <thead><tr><th>Field</th><th>Purpose</th><th>Requirement</th></tr></thead>
+        <tbody>
+          <tr><td><code>english</code></td><td>Exact English word or phrase supplied by the tutor.</td><td>Required text</td></tr>
+          <tr><td><code>german</code></td><td>Exact German translation expected for the test.</td><td>Required text</td></tr>
+          <tr><td><code>example</code></td><td>Optional example sentence supplied by the tutor.</td><td>Optional text</td></tr>
+          <tr><td><code>clue</code></td><td>Optional memory clue or mnemonic.</td><td>Optional text</td></tr>
+          <tr><td><code>learningStatus</code></td><td>Simple current state, such as <code>new</code>, <code>learning</code>, <code>review</code>, or <code>learned</code>.</td><td>Required controlled value</td></tr>
+          <tr><td><code>correctCount</code></td><td>Total number of independently correct recorded attempts.</td><td>Non-negative integer</td></tr>
+          <tr><td><code>incorrectCount</code></td><td>Total number of incorrect recorded attempts. A later retry must not erase the miss.</td><td>Non-negative integer</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <p><strong>Recommended supporting metadata:</strong> a unique item ID, vocabulary-set ID, owner ID when authenticated, created/updated timestamps, display order, and separate attempt/session records. These support reliable editing, RLS, session summaries, and progress history without changing the required vocabulary fields.</p>
+      </div>
+
+      <h3>Learning-status rule</h3>
+      <p>Use a small, documented rule set. A new item begins as <code>new</code>; practice moves it to <code>learning</code>; an incorrect response or unresolved miss may place it in <code>review</code>; repeated successful recall may move it to <code>learned</code>. Counts remain the factual record, while status is a convenient summary.</p>
+
+      <h3>CSV import template</h3>
+      <p>Accept UTF-8 CSV. Require the English and German columns; allow the example and clue cells to be blank. Preserve the placeholder values below exactly as a template—these are not vocabulary words.</p>
+
+      <pre>english,german,example,clue
+[English word 1],[German meaning 1],,
+[English word 2],[German meaning 2],,
+[English word 3],[German meaning 3],,</pre>
+
+      <p class="small">Import behavior: show a preview, trim accidental outer whitespace, flag duplicate or malformed rows, and ask the tutor to resolve errors before committing the valid set.</p>
+    </section>
+
+    <section class="page">
+      <div class="section-label">04 / ADHD-friendly lesson plan</div>
+      <h2>A flexible 40-minute tutoring session</h2>
+      <p class="lead">The timings are a gentle structure, not a countdown. The tutor can pause, shorten, repeat, or skip an activity in response to the learner’s energy and confidence.</p>
+
+      <div class="timeline">
+        <div class="timeline-row"><div class="time">4 min</div><div class="activity"><b>Quick check</b>Preview the selected words and identify which ones already feel easy, uncertain, or unfamiliar.</div></div>
+        <div class="timeline-row"><div class="time">6 min</div><div class="activity"><b>Learn a small group</b>Introduce only a manageable group using flashcards, examples, and memory clues entered by the tutor.</div></div>
+        <div class="timeline-row"><div class="time">2 min</div><div class="activity break"><b>Movement break</b>Pause the screen and step away briefly—stretch, walk, or get water.</div></div>
+        <div class="timeline-row"><div class="time">6 min</div><div class="activity"><b>Recall practice</b>Practice one direction, then switch direction if the learner is ready. Give quick, supportive feedback.</div></div>
+        <div class="timeline-row"><div class="time">2 min</div><div class="activity"><b>Matching game</b>Use a small board of English and German cards to reinforce recognition and pairing.</div></div>
+        <div class="timeline-row"><div class="time">2 min</div><div class="activity break"><b>Movement break</b>Pause again. Keep the break simple and visibly separate from the learning task.</div></div>
+        <div class="timeline-row"><div class="time">8 min</div><div class="activity"><b>Mixed review</b>Mix both recall directions and revisit different word groups without showing too many items at once.</div></div>
+        <div class="timeline-row"><div class="time">5 min</div><div class="activity"><b>Retry missed words</b>Work through the automatic missed-word queue. Record the successful retry while preserving the original miss.</div></div>
+        <div class="timeline-row"><div class="time">5 min</div><div class="activity"><b>Final mini-test</b>Use a short, mixed-direction check. End with the score, missed pairs, and a calm next-step message.</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Tutor cues</h3>
+          <ul>
+            <li>Choose a small group before starting.</li>
+            <li>Reveal an answer when frustration rises.</li>
+            <li>Pause before attention becomes exhausted.</li>
+            <li>End on a clear, achievable success.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Interface cues</h3>
+          <ul>
+            <li>German student instruction and one primary action.</li>
+            <li>Large prompt and comfortable input.</li>
+            <li>Visible progress, no pressured timer.</li>
+            <li>German text plus color for feedback.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="page">
+      <div class="section-label">05 / Implementation &amp; testing checklist</div>
+      <h2>Ready-to-build acceptance checklist</h2>
+      <p class="lead">Use this list during implementation and again before calling Vocabulary Rescue complete.</p>
+
+      <h3>Repository and architecture</h3>
+      <div class="checklist">
+        <div class="check">Existing project instructions and code inspected first</div>
+        <div class="check">Existing framework, routes, styling, and features preserved</div>
+        <div class="check">Small typed modules with clear responsibilities</div>
+        <div class="check">No secrets logged, embedded, or committed</div>
+        <div class="check">Supabase reused when configured; migration and RLS included</div>
+        <div class="check">Functional, clearly labeled local demo when needed</div>
+      </div>
+
+      <h3>Vocabulary management</h3>
+      <div class="checklist">
+        <div class="check">Create, edit, and delete exact word pairs</div>
+        <div class="check">Optional example and memory clue supported</div>
+        <div class="check">CSV template, preview, validation, and row errors work</div>
+        <div class="check">No fake textbook vocabulary is seeded</div>
+        <div class="check">Status and correct/incorrect counts persist accurately</div>
+        <div class="check">Destructive actions require confirmation</div>
+      </div>
+
+      <h3>Lesson experience</h3>
+      <div class="checklist">
+        <div class="check">One shared English Tutor/Teacher side</div>
+        <div class="check">Separate calm Student side with complete German UI</div>
+        <div class="check">Flashcards and both recall directions work</div>
+        <div class="check">Matching is pointer- and keyboard-usable</div>
+        <div class="check">Tutor/Teacher can reveal, mark, pause, resume, and end</div>
+        <div class="check">Missed words enter a retry queue automatically</div>
+        <div class="check">Final mini-test and result summary are accurate</div>
+      </div>
+
+      <h3>Quality and handoff</h3>
+      <div class="checklist">
+        <div class="check">Large type, high contrast, clear focus, minimal distraction</div>
+        <div class="check">Loading, empty, error, paused, and complete states handled</div>
+        <div class="check">Core flows tested on laptop and tablet widths</div>
+        <div class="check">Type check, automated tests, and production build pass</div>
+        <div class="check">Manual Tutor/Teacher-to-Student walkthrough completed</div>
+        <div class="check">Language audit confirms English tutor UI and German student UI</div>
+        <div class="check">Setup, environment names, migrations, routes, and tests documented</div>
+      </div>
+
+      <div class="callout no-break">
+        <p><strong>Final acceptance scenario:</strong> On the English Tutor/Teacher side, import the placeholder CSV structure or enter a small real test list supplied by the tutor. On the German Student side, complete flashcards, both recall directions, matching, missed-word retry, and the mini-test. Confirm that all student instructions, controls, feedback, errors, and summaries are in German; English appears there only as learning content. Also confirm that pause/reveal controls work, counts remain correct after retries, results are understandable, and existing EnglishBoost features still behave normally.</p>
+      </div>
+
+      <p class="small">Document status: implementation specification only. Vocabulary Rescue must be built and verified in the repository before it can be described as implemented.</p>
+    </section>
+  </main>
+</body>
+</html>

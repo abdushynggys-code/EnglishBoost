@@ -47,6 +47,50 @@
 .loading-state > svg {
   color: var(--blue);
 }
+.page-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 24px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--blue) 9%, transparent), transparent 34%),
+    var(--canvas);
+}
+.page-loading-panel {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: min(100%, 320px);
+  padding: 34px 30px 28px;
+  text-align: center;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 24px 70px color-mix(in srgb, var(--ink) 10%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+}
+.page-loading-mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  animation: loading-breathe 1.8s ease-in-out infinite;
+}
+.page-loading-mark .brand-mark { filter: drop-shadow(0 12px 18px color-mix(in srgb, var(--blue) 24%, transparent)); }
+.page-loading-copy strong { color: var(--ink); font-size: 20px; letter-spacing: -.7px; }
+.page-loading-copy strong span { color: var(--blue); }
+.page-loading-copy p { margin: 8px 0 0; color: var(--soft); font-size: 12px; }
+.page-loading-progress { display: flex; align-items: center; gap: 7px; min-height: 9px; }
+.page-loading-progress i { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); opacity: .25; animation: loading-dot 1.2s ease-in-out infinite; }
+.page-loading-progress i:nth-child(2) { animation-delay: 140ms; }
+.page-loading-progress i:nth-child(3) { animation-delay: 280ms; }
+@keyframes loading-breathe { 50% { transform: translateY(-3px) scale(1.035); } }
+@keyframes loading-dot { 0%, 70%, 100% { opacity: .22; transform: translateY(0); } 35% { opacity: 1; transform: translateY(-3px); } }
 .message {
   font-size: 12px;
   color: #ba4a51;

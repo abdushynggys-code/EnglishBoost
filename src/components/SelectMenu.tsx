@@ -1,7 +1,7 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { Icon } from "./Icon";
 
-export type SelectOption = { value: string; label: string };
+export type SelectOption = { value: string; label: string; group?: string };
 
 export function SelectMenu({
   label,
@@ -67,21 +67,21 @@ export function SelectMenu({
         >
           <span>{selected?.label ?? placeholder}</span><Icon name="down" size={15} />
         </button>
-        {open && (
-          <div className="custom-select-menu" role="listbox" aria-labelledby={id}>
-            {options.length ? options.map((option) => (
+        <div className="custom-select-menu" role="listbox" aria-labelledby={id} aria-hidden={!open} data-open={open}>
+          {options.length ? options.map((option, index) => (
+            <Fragment key={option.value}>
+              {option.group && option.group !== options[index - 1]?.group && <p className="custom-select-group-label" role="presentation">{option.group}</p>}
               <button
                 type="button"
                 role="option"
                 aria-selected={option.value === value}
-                key={option.value}
                 onClick={() => { onChange(option.value); setOpen(false); }}
               >
                 <span>{option.label}</span>{option.value === value && <Icon name="check" size={15} />}
               </button>
-            )) : <p>{placeholder}</p>}
-          </div>
-        )}
+            </Fragment>
+          )) : <p>{placeholder}</p>}
+        </div>
       </div>
     </label>
   );

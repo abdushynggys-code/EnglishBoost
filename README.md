@@ -104,6 +104,10 @@ Open `/course` or `/placement` for the adaptive 15/20/30-question level check an
 - Learning materials are links. There is no file-upload interface in this version.
 - The progress ring measures completed learning activities, not a language proficiency certification.
 
+## Subscription plans
+
+Subscription decisions, feature readiness, and the later ads/payments rollout are tracked in the living [subscription plan](docs/subscription.md). Update that document as features are built; payments and advertising remain disconnected until the plan is approved.
+
 ## Project structure
 
 `src/pages/` contains routes; `src/components/` contains reusable screens and cards.

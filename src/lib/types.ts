@@ -16,6 +16,7 @@ export type Profile = {
 };
 export type Lesson = {
   id: string;
+  user_id?: string | null;
   week: number;
   title: string;
   description: string;

@@ -1,0 +1,156 @@
+.entry-sign-in {
+  --theme-canvas: #f7f3ea;
+  --theme-surface: #fffdf8;
+  --theme-surface-soft: #f2eee4;
+  --theme-ink: #25312b;
+  --theme-soft: #65736b;
+  --theme-border: #dcd8cc;
+  --theme-accent: #315bd6;
+  --theme-on-accent: #fff;
+  --canvas: var(--theme-canvas);
+  --surface: var(--theme-surface);
+  --ink: var(--theme-ink);
+  --soft: var(--theme-soft);
+  --border: var(--theme-border);
+  --blue: var(--theme-accent);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--theme-ink);
+  background:
+    radial-gradient(circle at 83% 10%, rgba(116, 145, 99, .12), transparent 29%),
+    radial-gradient(circle at 9% 91%, rgba(214, 138, 72, .12), transparent 27%),
+    var(--theme-canvas);
+  color-scheme: light;
+}
+.entry-sign-in::before {
+  position: absolute;
+  z-index: -1;
+  top: 118px;
+  right: -85px;
+  width: 270px;
+  height: 270px;
+  border: 1px solid rgba(85, 105, 77, .13);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+.entry-sign-in .welcome-nav,
+.entry-sign-in-main { position: relative; z-index: 1; }
+.entry-sign-in .product-brand,
+.entry-sign-in .product-brand:hover { color: #25312b; }
+.entry-sign-in .product-brand-dot { color: #315bd6; }
+
+.entry-sign-in .entry-sign-in-copy .welcome-eyebrow { color: #68766c; }
+.entry-sign-in .entry-sign-in-copy .welcome-eyebrow > span { background: #d57f3f; }
+.entry-sign-in .entry-sign-in-copy h2 {
+  max-width: 520px;
+  color: #25312b;
+  font-weight: 720;
+  text-wrap: balance;
+}
+.entry-sign-in .entry-sign-in-copy > p:not(.welcome-eyebrow) { color: #65736b; }
+.entry-sign-in .entry-sign-in-copy li { color: #36453d; }
+.entry-sign-in .entry-sign-in-copy li svg { color: #4f865f; }
+.entry-sign-in .welcome-demo { color: #53665b; }
+.entry-sign-in .welcome-demo:hover { color: #315bd6; }
+
+.entry-sign-in .entry-sign-in-form .card {
+  position: relative;
+  overflow: hidden;
+  padding: 34px;
+  color: #25312b;
+  background: #fffdf8;
+  border: 1px solid #ded9cd;
+  border-radius: 24px;
+  box-shadow: 0 22px 55px rgba(56, 67, 57, .13), 0 3px 0 rgba(49, 91, 214, .08);
+}
+.entry-sign-in .entry-sign-in-form .card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, #315bd6 0 68%, #d57f3f 68% 84%, #6f9768 84%);
+  content: "";
+}
+.entry-sign-in-form .card > * { position: relative; }
+.entry-sign-in .entry-sign-in-form h1 {
+  color: #25312b;
+  font-weight: 720;
+  letter-spacing: -.9px;
+}
+.entry-sign-in .entry-sign-in-form .auth-subtitle { color: #65736b; }
+
+.entry-sign-in .account-role-picker legend,
+.entry-sign-in .account-role-picker strong { color: #2e3a34; }
+.entry-sign-in .account-role-picker small,
+.entry-sign-in .account-role-picker > p { color: #65736b; }
+.entry-sign-in .account-role-picker label {
+  color: #35433c;
+  background: #faf8f1;
+  border: 1px solid #ddd9ce;
+  border-bottom-width: 3px;
+  border-radius: 14px;
+  box-shadow: none;
+}
+.entry-sign-in .account-role-picker label:hover { background: #f4f1e8; }
+.entry-sign-in .account-role-picker label.selected {
+  color: #294a33;
+  background: #edf4e9;
+  border-color: #79a171;
+  box-shadow: 0 0 0 3px rgba(111, 151, 104, .13);
+}
+.entry-sign-in .account-role-picker label.selected strong { color: #294a33; }
+
+.entry-sign-in .entry-sign-in-form input {
+  min-height: 54px;
+  color: #25312b;
+  background: #f7f5ee;
+  border: 1px solid #d8d5cb;
+  border-radius: 12px;
+  box-shadow: none;
+}
+.entry-sign-in .entry-sign-in-form input::placeholder { color: #77837c; opacity: 1; }
+.entry-sign-in .entry-sign-in-form input:focus {
+  color: #25312b;
+  background: #fff;
+  border-color: #315bd6;
+  box-shadow: 0 0 0 4px rgba(49, 91, 214, .13);
+}
+
+.entry-sign-in .entry-sign-in-form button:not(.ghost) { border-radius: 12px; }
+.entry-sign-in .entry-sign-in-form .google-sign-in {
+  color: #2f4050;
+  background: #fff;
+  border: 1px solid #d5d8d5;
+  box-shadow: 0 2px 0 rgba(37, 49, 43, .06);
+}
+.entry-sign-in .entry-sign-in-form .google-sign-in:hover:not(:disabled) {
+  color: #25312b;
+  background: #f5f3ec;
+}
+.entry-sign-in .entry-sign-in-form form > button {
+  color: #fff;
+  background: #315bd6;
+  border: 1px solid #294fbe;
+  border-bottom-width: 3px;
+  box-shadow: 0 3px 0 rgba(35, 70, 176, .14);
+}
+.entry-sign-in .entry-sign-in-form form > button:hover:not(:disabled) { background: #294fbe; }
+.entry-sign-in .entry-sign-in-form button:disabled {
+  color: #58645e;
+  background: #e4e2dc;
+  border-color: #d3d1ca;
+  opacity: 1;
+}
+.entry-sign-in .entry-sign-in-form .ghost { color: #50635a; }
+.entry-sign-in .entry-sign-in-form .ghost:hover:not(:disabled) { color: #315bd6; background: transparent; }
+.entry-sign-in .entry-sign-in-form .auth-divider { color: #69766f; }
+.entry-sign-in .entry-sign-in-form .auth-divider::before,
+.entry-sign-in .entry-sign-in-form .auth-divider::after { background: #d8d6ce; }
+.entry-sign-in .entry-sign-in-form .message,
+.entry-sign-in .entry-sign-in-form .auth-error { color: #9b3f43; }
+
+@media (max-width: 760px) {
+  .entry-sign-in { background: radial-gradient(circle at 90% 4%, rgba(116, 145, 99, .14), transparent 31%), #f7f3ea; }
+  .entry-sign-in .entry-sign-in-form .card { padding: 28px 22px; border-radius: 20px; }
+}

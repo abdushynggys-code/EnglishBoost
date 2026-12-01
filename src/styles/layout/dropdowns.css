@@ -10,6 +10,12 @@
   padding: 8px;
   min-width: 185px;
 }
+.dropdown[data-open="false"] { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-7px) scale(.975); }
+.dropdown[data-open="true"] { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
+@media (prefers-reduced-motion: no-preference) {
+  .dropdown[data-open] { transform-origin: top right; transition: opacity 170ms ease, transform 190ms cubic-bezier(.2,.8,.2,1), visibility 0s linear 190ms; }
+  .dropdown[data-open="true"] { transition-delay: 0s; }
+}
 .dropdown a,
 .dropdown button {
   display: flex;

@@ -3,6 +3,7 @@ import { Link } from 'wouter';
 import { Card } from '../components/Card';
 import { PageHeading } from '../components/PageHeading';
 import { ClassroomControls } from '../components/ClassroomControls';
+import { ClassroomJoinCode } from '../components/ClassroomJoinCode';
 import { ClassroomQuiz } from '../components/ClassroomQuiz';
 import { SummaryWriter } from '../components/SummaryWriter';
 import { Icon } from '../components/Icon';
@@ -11,7 +12,6 @@ import { useLearning } from '../lib/learningContext';
 import { useI18n } from '../lib/i18n';
 import { sendClassroomAnswer } from '../lib/classroomApi';
 import { summaryScenarios } from '../data/summaryScenarios';
-import { isAnswerCorrect } from '../lib/quiz';
 import { lessonExplanation } from '../lib/lessonLanguage';
 import type { ConciseAttempt } from '../lib/summaryTypes';
 
@@ -73,6 +73,7 @@ export function ClassroomRoomPage({ params }: { params: { id: string } }) {
         </Card>
       ) : (
         <div className="stack">
+          {tutor && <ClassroomJoinCode roomId={room.id} />}
           {tutor && <ClassroomControls room={room} slideCount={slides.length} refresh={refresh} />}
           {room.activity === 'slide' ? (
             <Card className="classroom-slide">
@@ -131,10 +132,8 @@ export function ClassroomRoomPage({ params }: { params: { id: string } }) {
                     {current.response}
                   </p>
                   {room.activity === 'quiz' && question && (
-                    <span
-                      className={`status-badge ${isAnswerCorrect(current.response, question.answer) ? 'green' : 'blue'}`}
-                    >
-                      {t(isAnswerCorrect(current.response, question.answer) ? t('Correct') : t('Needs practice'))}
+                    <span className={`status-badge ${current.is_correct ? 'green' : 'blue'}`}>
+                      {t(current.is_correct ? t('Correct') : t('Needs practice'))}
                     </span>
                   )}
                 </>

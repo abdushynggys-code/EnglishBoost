@@ -7,6 +7,7 @@ export function LegendBar() {
   const { state } = usePlatform();
   const { profile } = useLearning();
   const { t } = useI18n();
+  if (profile?.role === "tutor") return null;
   if (!state.owned.includes("unknown")) return null;
   return (
     <section className="legend-banner" aria-label={t("Unknown reward")}>

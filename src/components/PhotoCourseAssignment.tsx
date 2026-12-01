@@ -59,8 +59,10 @@ export function PhotoCourseAssignment({ classId, students, selectedIds, onComple
   }
 
   return (
-    <Card title={t("Add an assignment from camera or photos")} className="photo-assignment-card">
-      <p>{t("AI extracts the source text, creates work and vocabulary, then recalculates the selected learners’ levels, modules, and course paths.")}</p>
+    <Card title={t("AI homework scanner")} className="photo-assignment-card">
+      <div className="ai-scan-intro"><span><Icon name="camera" size={22} /></span><div><strong>{t("Scan homework with a camera or photos")}</strong><p>{t("AI extracts the source text, adds the assignment to each selected learner, creates vocabulary, and recalculates their course modules and skill levels.")}</p></div></div>
+      <ol className="ai-scan-steps"><li><span>1</span>{t("Select students")}</li><li><span>2</span>{t("Add homework photos")}</li><li><span>3</span>{t("AI updates their courses")}</li></ol>
+      {!students.length && <p className="message ai-scan-empty" role="status">{t("Add a learner to this class before scanning homework.")}</p>}
       <form className="form spaced" onSubmit={(event) => void submit(event)}>
         <div className="assignment-audience"><Icon name="user" size={17} /><span>{selectedIds.length ? t("Assigning to {count} selected learners", { count: selectedIds.length }) : t("Select learners from the class panel first")}</span></div>
         <div className="photo-source-row">
@@ -77,7 +79,7 @@ export function PhotoCourseAssignment({ classId, students, selectedIds, onComple
         {error && <p className="message" role="alert">{t(error)}</p>}
         <button disabled={busy || !selectedIds.length || !files.length}><Icon name={busy ? "loading" : "sparkles"} className={busy ? "spin" : ""} size={17} />{progress || t("Create personalized assignment")}</button>
       </form>
-      {!!results.length && <div className="personalization-result" role="status"><Icon name="success" /><div><strong>{t("Personalized work ready for {count} learners", { count: results.length })}</strong><p>{t("Vocabulary created")}: {results.reduce((sum, result) => sum + result.vocabularyCount, 0)}</p><small>{results.map((result) => `${result.plan.level} · ${result.title}`).join("; ")}</small></div></div>}
+      {!!results.length && <div className="personalization-result" role="status"><Icon name="success" /><div><strong>{t("Homework added and courses recalculated for {count} learners", { count: results.length })}</strong><p>{t("Vocabulary created")}: {results.reduce((sum, result) => sum + result.vocabularyCount, 0)}</p><small>{results.map((result) => `${result.plan.level} · ${result.title}`).join("; ")}</small></div></div>}
     </Card>
   );
 }

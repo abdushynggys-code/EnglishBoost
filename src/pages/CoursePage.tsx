@@ -14,11 +14,15 @@ import { CourseSkills } from "../components/course/CourseSkills";
 import { PageLoading } from "../components/PageLoading";
 import { PageHeading } from "../components/PageHeading";
 import { Icon } from "../components/Icon";
+import { useLearning } from "../lib/learningContext";
+import { TutorCourseWorkspace } from "../components/TutorCourseWorkspace";
 
 export function CoursePage() {
   const { state, loading, error, refresh } = useCourse();
   const { t } = useI18n();
   const { state: platform } = usePlatform();
+  const { profile } = useLearning();
+  if (profile?.role === "tutor") return <TutorCourseWorkspace />;
   if (loading) return <PageLoading />;
   if (error)
     return (

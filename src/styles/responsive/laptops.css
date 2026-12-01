@@ -105,4 +105,15 @@
   .profile-summary {
     display: none;
   }
+  .profile-trigger {
+    width: 43px;
+    height: 43px;
+    min-height: 43px;
+    padding: 4px;
+    gap: 0;
+    border-radius: 50%;
+  }
+  .profile-trigger > svg {
+    display: none;
+  }
 }

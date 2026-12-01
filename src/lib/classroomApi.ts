@@ -1,5 +1,5 @@
 import { supabase } from './supabase';
-import type { ClassroomResponse, ClassroomRoom } from './classroomTypes';
+import type { ClassroomJoinCode, ClassroomResponse, ClassroomRoom } from './classroomTypes';
 
 export async function listClassrooms() {
   const { data, error } = await supabase
@@ -11,12 +11,26 @@ export async function listClassrooms() {
   return data ?? [];
 }
 export async function createClassroom(userId: string, lessonId: string) {
-  const { data, error } = await supabase
-    .from('classroom_rooms')
-    .insert({ user_id: userId, lesson_id: lessonId })
-    .select()
-    .single<ClassroomRoom>();
+  const { data: created, error } = await supabase
+    .rpc('create_live_classroom', { student_uuid: userId, lesson_text: lessonId })
+    .single<{ room_id: string; join_code: string; expires_at: string }>();
   if (error) throw new Error(error.message);
+  const { data, error: loadError } = await supabase
+    .from('classroom_rooms').select('*').eq('id', created.room_id).single<ClassroomRoom>();
+  if (loadError) throw new Error(loadError.message);
+  return data;
+}
+
+export async function joinClassroom(code: string) {
+  const { data, error } = await supabase.rpc('join_live_classroom', { join_code_input: code.trim().toUpperCase() });
+  if (error || !data) throw new Error('That code is invalid, expired, or not assigned to your account.');
+  return data as string;
+}
+
+export async function loadClassroomJoinCode(roomId: string) {
+  const { data, error } = await supabase
+    .from('classroom_join_codes').select('code,expires_at').eq('room_id', roomId).single<ClassroomJoinCode>();
+  if (error) throw new Error('Could not load the join code.');
   return data;
 }
 export async function loadClassroom(id: string) {
@@ -47,18 +61,12 @@ export async function controlClassroom(
   if (error) throw new Error('The lesson changed. Refresh and try again.');
 }
 export async function sendClassroomAnswer(room: ClassroomRoom, response: string, id: string) {
-  const { error } = await supabase
-    .from('classroom_responses')
-    .upsert(
-      {
-        id,
-        room_id: room.id,
-        activity_version: room.version,
-        response: response.trim(),
-        submitted_at: new Date().toISOString(),
-      },
-      { onConflict: 'room_id,user_id,activity_version' },
-    );
+  const { error } = await supabase.rpc('submit_classroom_response', {
+    room_uuid: room.id,
+    activity_version_input: room.version,
+    response_text: response.trim(),
+    response_uuid: id,
+  });
   if (error) throw new Error('Could not send your answer. The tutor may have moved to the next activity.');
 }
 

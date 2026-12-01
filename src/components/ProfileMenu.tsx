@@ -44,37 +44,33 @@ export function ProfileMenu() {
         </span>
         <Icon name="down" size={14} />
       </button>
-      {open && (
-        <>
-          <button className="menu-dismiss" aria-label={t("Close profile menu")} onClick={() => setOpen(false)} />
-          <div className="dropdown profile-dropdown">
-            <Link href="/profile" onClick={() => setOpen(false)}>
-              <Icon name="user" size={16} />
-              {t("My profile")}
-            </Link>
-            <Link href="/settings" onClick={() => setOpen(false)}>
-              <Icon name="settings" size={16} />
-              {t("Settings")}
-            </Link>
-            {preview ? (
-              <button onClick={() => void exitSandbox().then(() => navigate("/settings"))}>
-                <Icon name="back" size={16} />
-                {t("Exit sandbox")}
-              </button>
-            ) : session ? (
-              <button onClick={() => void handleSignOut()}>
-                <Icon name="logout" size={16} />
-                {t("Sign out")}
-              </button>
-            ) : (
-              <Link href="/sign-in" onClick={() => setOpen(false)}>
-                <Icon name="arrow" size={16} />
-                {t("Sign in to save")}
-              </Link>
-            )}
-          </div>
-        </>
-      )}
+      {open && <button className="menu-dismiss" aria-label={t("Close profile menu")} onClick={() => setOpen(false)} />}
+      <div className="dropdown profile-dropdown" data-open={open} aria-hidden={!open}>
+        <Link href="/profile" onClick={() => setOpen(false)}>
+          <Icon name="user" size={16} />
+          {t("My profile")}
+        </Link>
+        <Link href="/settings" onClick={() => setOpen(false)}>
+          <Icon name="settings" size={16} />
+          {t("Settings")}
+        </Link>
+        {preview ? (
+          <button onClick={() => void exitSandbox().then(() => navigate("/settings"))}>
+            <Icon name="back" size={16} />
+            {t("Exit sandbox")}
+          </button>
+        ) : session ? (
+          <button onClick={() => void handleSignOut()}>
+            <Icon name="logout" size={16} />
+            {t("Sign out")}
+          </button>
+        ) : (
+          <Link href="/sign-in" onClick={() => setOpen(false)}>
+            <Icon name="arrow" size={16} />
+            {t("Sign in to save")}
+          </Link>
+        )}
+      </div>
     </div>
   );
 }

@@ -6,6 +6,7 @@ export type ResolvedTheme = Exclude<AppearanceTheme, "auto">;
 const storageKey = "englishboost-appearance";
 let mediaQuery: MediaQueryList | undefined;
 let initialized = false;
+let savedAppearanceActive = false;
 
 function isAppearanceTheme(value: string | null): value is AppearanceTheme {
   return appearanceThemes.some((theme) => theme === value);
@@ -14,9 +15,9 @@ function isAppearanceTheme(value: string | null): value is AppearanceTheme {
 export function readAppearanceTheme(): AppearanceTheme {
   try {
     const saved = localStorage.getItem(storageKey);
-    return isAppearanceTheme(saved) ? saved : "auto";
+    return isAppearanceTheme(saved) ? saved : "light";
   } catch {
-    return "auto";
+    return "light";
   }
 }
 
@@ -42,11 +43,21 @@ export function saveAppearanceTheme(theme: AppearanceTheme) {
 }
 
 export function initializeAppearance() {
+  applyAppearanceTheme("light");
+}
+
+export function activateSavedAppearance() {
+  savedAppearanceActive = true;
   applyAppearanceTheme(readAppearanceTheme());
   if (initialized) return;
   initialized = true;
   mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
   mediaQuery.addEventListener("change", () => {
-    if (readAppearanceTheme() === "auto") applyAppearanceTheme("auto");
+    if (savedAppearanceActive && readAppearanceTheme() === "auto") applyAppearanceTheme("auto");
   });
+}
+
+export function applyPublicAppearance() {
+  savedAppearanceActive = false;
+  applyAppearanceTheme("light");
 }

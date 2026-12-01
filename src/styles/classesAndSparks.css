@@ -55,6 +55,15 @@
 @keyframes badge-burst { 0%{opacity:0;transform:scale(.45)} 35%{opacity:.8} 100%{opacity:0;transform:scale(1.35) rotate(35deg)} }
 
 .photo-assignment-card { border-color:color-mix(in srgb,var(--blue) 32%,var(--border)); }
+.ai-scan-anchor { scroll-margin-top:24px; }
+.ai-scan-intro { display:flex; align-items:flex-start; gap:13px; padding:14px; border:1px solid var(--border); border-radius:12px; background:var(--canvas); }
+.ai-scan-intro > span { width:42px; height:42px; display:grid; place-items:center; flex:0 0 auto; border-radius:12px; color:var(--blue); background:color-mix(in srgb,var(--blue) 10%,var(--surface)); }
+.ai-scan-intro strong { display:block; margin-bottom:5px; }
+.ai-scan-intro p { font-size:12px; line-height:1.65; }
+.ai-scan-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:14px 0 4px; }
+.ai-scan-steps li { display:flex; align-items:center; gap:7px; color:var(--soft); font-size:11px; }
+.ai-scan-steps li span { width:22px; height:22px; display:grid; place-items:center; flex:0 0 auto; border-radius:50%; background:var(--canvas); color:var(--ink); font-size:10px; font-weight:700; }
+.ai-scan-empty { margin-bottom:0; }
 .photo-source-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .photo-source-button { position:relative; display:flex; align-items:center; gap:12px; padding:16px; border:1px dashed var(--border); border-radius:12px; background:var(--canvas); color:var(--ink); cursor:pointer; }
 .photo-source-button:hover { border-color:var(--blue); background:color-mix(in srgb,var(--blue) 7%,var(--surface)); }
@@ -73,9 +82,9 @@
 .personalized-path-note > div { flex:1; }
 .personalized-path-note > div > div { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
 .personalized-path-note span { padding:5px 9px; border-radius:999px; background:color-mix(in srgb,var(--blue) 10%,var(--surface)); color:var(--blue); font-size:11px; }
-@media(max-width:600px) { .photo-source-row { grid-template-columns:1fr; } }
+@media(max-width:600px) { .photo-source-row,.ai-scan-steps { grid-template-columns:1fr; } .class-code-list article { align-items:flex-start; flex-direction:column; } }
 
-.class-management-grid { display:grid; grid-template-columns:minmax(280px,.85fr) minmax(420px,1.45fr); gap:20px; align-items:start; }
+.class-management-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:start; }
 .class-selection-actions { margin:12px 0; }
 .class-selection-actions button { min-height:34px; padding:7px 10px; }
 .class-student-list { display:grid; gap:8px; }

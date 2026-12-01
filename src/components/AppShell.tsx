@@ -11,6 +11,7 @@ import { MobileNavigation } from "./MobileNavigation";
 import { PageLoading } from "./PageLoading";
 import { ExperimentalTools } from "./ExperimentalTools";
 import { LegendBar } from "./LegendBar";
+import { activateSavedAppearance, applyPublicAppearance } from "../lib/appearance";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -20,6 +21,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { t } = useI18n();
   const { data, loading, error, refresh, session, profile, demo, preview, notice, setNotice } = useLearning();
   const dataAvailable = data.lessons.length > 0;
+  useEffect(() => {
+    if (session) activateSavedAppearance();
+    else applyPublicAppearance();
+  }, [session]);
   useEffect(() => {
     setMenuOpen(false);
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -43,10 +48,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <main className="main-content" id="main-content" tabIndex={-1}>
           {!loading && <LegendBar />}
           {loading ? (
-            <div className="loading-state">
-              <Icon name="loading" className="spin" size={28} />
-              <p>{t("Opening your workspace…")}</p>
-            </div>
+            <PageLoading />
           ) : error && (session || !dataAvailable) ? (
             <section className="card error-state">
               <Icon name="help" size={30} />
@@ -86,7 +88,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           )}
         </main>
       </div>
-      <MobileNavigation onMore={() => setMenuOpen(!menuOpen)} moreOpen={menuOpen} />
+      <MobileNavigation onMore={() => setMenuOpen(!menuOpen)} onNavigate={closeMenu} moreOpen={menuOpen} />
       {notice && (
         <div className="toast" role="status">
           <Icon name="bell" size={18} />
