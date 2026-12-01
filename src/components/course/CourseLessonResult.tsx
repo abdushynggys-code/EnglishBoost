@@ -25,13 +25,12 @@ export function CourseLessonResult(props: Props) {
       <button disabled={busy} onClick={() => onSave(passed ? nextHref ?? '/course' : undefined)}>
         {busy && <Icon name="loading" size={17} className="spin" />}
         {t(busy ? 'Saving…' : passed && nextHref ? 'Start next lesson' : passed ? 'Back to my path' : 'Save my progress')}
-        {passed && !busy && <Icon name="arrow" size={18} />}
       </button>
       {passed && nextHref && <button className="text-button" disabled={busy} onClick={() => onSave('/course')}>{t('Finish for now')}</button>}
       {passed && <small>{t('Base reward. Accuracy and streak bonuses are added when saved.')}</small>}
     </div> : <div className="button-row spaced">
       {!passed && <button onClick={onRetry}>{t('Try again')}</button>}
-      {passed && nextHref && <Link className="button" href={nextHref}>{t('Start next lesson')}<Icon name="arrow" size={18} /></Link>}
+      {passed && nextHref && <Link className="button" href={nextHref}>{t('Start next lesson')}</Link>}
       <Link className="button secondary" href="/course">{t('Back to my path')}</Link>
     </div>}
   </section>;

@@ -23,7 +23,7 @@ export function NextLessonCard({ home = false }: { home?: boolean }) {
       <div className="next-lesson-actions">
         {loading ? <button disabled><Icon name="loading" size={18} className="spin" />{t('Getting your lesson ready…')}</button>
           : error ? <button onClick={() => void refresh()}>{t('Try again')}</button>
-          : <Link href={href} className="button next-lesson-button">{t(step ? 'Start next lesson' : state.placement ? 'Keep practising' : 'Start level check')}<Icon name="arrow" size={19} /></Link>}
+          : <Link href={href} className="button next-lesson-button">{t(step ? 'Start next lesson' : state.placement ? 'Keep practising' : 'Start level check')}</Link>}
         <span><Icon name="clock" size={15} />{t(step ? 'Focused practice' : 'At your own pace')}</span>
       </div>
       {error && <p role="alert">{t(error)}</p>}

@@ -79,7 +79,7 @@ export function CourseQuestionCard({
         </label>
       ) : (
         <div className="course-options" role="radiogroup" aria-label={t("Answer options")}>
-          {question.options.map((option) => (
+          {question.options.map((option, index) => (
             <button
               type="button"
               role="radio"
@@ -90,7 +90,8 @@ export function CourseQuestionCard({
               onClick={() => setResponse(option)}
               lang="en"
             >
-              {option}
+              <span className="course-option-key" aria-hidden="true">{String.fromCharCode(65 + index)}</span>
+              <span className="course-option-label">{option}</span>
               {checked && option === question.answer && <Icon name="check" size={18} />}
             </button>
           ))}
@@ -103,7 +104,7 @@ export function CourseQuestionCard({
           {!correct && <p lang="en">{question.answer}</p>}
         </div>
       )}
-      <div className="button-row spaced">
+      <div className={`button-row spaced course-answer-actions ${checked ? "has-feedback" : ""}`}>
         <button disabled={!response.trim()} onClick={() => (checked ? onAnswer(response, usedHelp, false) : submit())}>
           {t(assessment ? "Continue" : checked ? "Continue" : "Check answer")}
         </button>

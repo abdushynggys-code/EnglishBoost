@@ -104,7 +104,7 @@ export function CourseLessonRunner({ lesson, onRetry }: { lesson: CourseLesson; 
     return <CourseRoundBreak answered={answers.length} total={lesson.questions.length} onContinue={() => setContinuedAt(answers.length)} />;
   if (question)
     return (
-      <section className="card">
+      <section className="card course-session-card" data-question-number={answers.length + 1}>
         <div className="course-assessment-progress">
           <span>
             {answers.length + 1}/{lesson.questions.length}
